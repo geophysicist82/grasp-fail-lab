@@ -1,150 +1,104 @@
 # 🧪 grasp‑fail‑lab
 Robotic Manipulation Failure Analysis & Applied‑AI Modeling
-Robotic grasping is brittle. Even state‑of‑the‑art systems fail due to sensor noise, object geometry, occlusion, slippage, misalignment, and unpredictable real‑world dynamics. grasp‑fail‑lab is a research‑grade applied‑AI project focused on understanding, modeling, and predicting these failure modes using the DARPA M3 (Maximum Mobility and Manipulation) dataset.
 
-This repository explores multimodal failure logs, builds reproducible modeling workflows, and develops tools for analyzing grasp attempts in safety‑critical robotic systems.
+Robotic grasping is brittle. Even state‑of‑the‑art systems fail due to sensor noise, occlusion, slippage, misalignment, and unpredictable real‑world dynamics. **grasp‑fail‑lab** is a research‑grade applied‑AI project focused on understanding, modeling, and predicting these failure modes using the Guardian / DARPA‑style multimodal manipulation dataset.
+
+This repository includes tools for loading episodes, joining metadata, building structured dataframes, and interactively exploring failures through a custom episode viewer.
+
+---
 
 # 🚀 Project Goals
-Build a failure‑mode taxonomy for robotic grasp attempts
+- Build a failure‑mode taxonomy for robotic grasp attempts  
+- Perform exploratory analysis on multimodal logs (images, metadata, trajectories)  
+- Develop a clean, reproducible applied‑AI workflow for robotics  
+- Train baseline and advanced models for failure prediction  
+- Produce research‑style visualizations and insights  
+- Create a foundation for future extensions (simulation, augmentation, sensor fusion)
 
-Perform exploratory analysis on multimodal logs (images, trajectories, metadata)
+---
 
-Train classification and anomaly‑detection models to predict grasp failures
+# 📦 Dataset: Guardian Robotic Manipulation Failures
+This project uses a real‑world robotic manipulation dataset containing:
 
-Develop clean, reproducible workflows for robotics‑focused applied AI
+- Episode‑level metadata  
+- Subtask annotations  
+- Success/failure labels  
+- Object descriptors  
+- RGB images from multiple viewpoints  
+- Robot state information (planned for future integration)
 
-Produce research‑style visualizations and insights
+A helper script (`download_guardian.py`) is included to download and organize the dataset into the expected folder structure.
 
-Create a foundation for future extensions (simulation, augmentation, sensor fusion)
-
-# 📦 Dataset: DARPA M3 Robotic Manipulation Failures
-The DARPA M3 program released a set of robotic manipulation logs containing:
-
-Grasp attempt metadata
-
-Sensor readings
-
-Success/failure labels
-
-Object descriptors
-
-Trajectory information
-
-Environmental conditions
-
-This dataset is rarely used in public projects, making it ideal for unique portfolio work.
+---
 
 # 🧰 Repository Structure
 ```
 grasp-fail-lab/
 │
 ├── data/
-│   ├── raw/                # Original dataset files (not tracked in Git)
-│   ├── processed/          # Cleaned, structured data
-│   └── external/           # Any supplemental datasets
+│   ├── raw/
+│   │   └── guardian/
+│   │       └── ur5fail_train/      # Raw dataset (ignored by Git)
+│   ├── processed/                  # (empty for now)
+│   └── external/                   # (empty for now)
 │
 ├── notebooks/
-│   ├── 01_exploration.ipynb
-│   ├── 02_preprocessing.ipynb
-│   ├── 03_modeling.ipynb
-│   └── 04_evaluation.ipynb
+│   └── 01_episode_viewer.ipynb     # The only notebook so far
 │
 ├── src/
 │   └── grasp_fail_lab/
 │       ├── __init__.py
 │       ├── data_loader.py
-│       ├── preprocessing.py
-│       ├── features.py
-│       ├── models.py
-│       └── utils.py
+│       ├── metadata_loader.py
+│       ├── joiner.py
+│       ├── dataframe_builder.py
+│       └── download_guardian.py
 │
-├── reports/
-│   ├── figures/
-│   └── findings.md
-│
-├── tests/
-│
+├── .gitignore
 ├── README.md
 └── requirements.txt
+
 ```
-# 🔍 Planned Analyses
-## 1. Exploratory Data Analysis
-Distribution of failure types
 
-Object‑specific failure patterns
+# 🎛 Episode Viewer (Interactive Tool)
+This repository includes a custom Jupyter‑based episode viewer that supports:
 
-Sensor noise characterization
+Filtering by task and failure mode
 
-Trajectory deviations
+Next/Previous navigation
 
-## 2. Feature Engineering
-Kinematic features
+Metadata inspection (task, subtask, reward, objects, instructions)
 
-Gripper pose deltas
+Image visualization for each episode
 
-Object geometry embeddings
+Clean UI for dataset exploration
 
-Temporal features from trajectories
+This tool is the foundation for downstream analysis, debugging, and modeling.
 
-## 3. Modeling
-Failure‑mode classification
+# 🧭 Current Status
+Dataset downloaded and organized
 
-Anomaly detection on sensor streams
+Episode loader implemented
 
-Multimodal fusion models
+Metadata loader implemented
 
-Baselines vs. advanced architectures
+Metadata index + join pipeline complete
 
-## 4. Evaluation
-Confusion matrices
+DataFrame builder implemented
 
-Failure‑mode attribution
+Interactive episode viewer built
 
-Robustness tests
+Ready for modeling + dashboard phase
 
-Cross‑object generalization
-
-# 🧱 Tech Stack
-Python 3.10+
-
-NumPy / Pandas
-
-PyTorch or TensorFlow (TBD)
-
-Scikit‑learn
-
-Matplotlib / Seaborn / Plotly
-
-JupyterLab
-
-Optional: PyTorch Lightning, Hydra, Weights & Biases
-
-# 📈 Why This Project Matters
-Robotic manipulation is a frontier where applied AI meets physical reality. Understanding failure modes is essential for:
-
-safer autonomous systems
-
-more reliable industrial robots
-
-improved assistive robotics
-
-better simulation‑to‑real transfer
-
-This project demonstrates your ability to work with messy, multimodal, safety‑critical data — a rare and valuable skill set.
-
-# 🧭 Roadmap
-[ ] Download & document dataset
-
-[ ] Build initial EDA notebook
+# 🔮 Roadmap
+[ ] Build full dashboard (charts, timelines, thumbnails)
 
 [ ] Create failure‑mode taxonomy
-
-[ ] Implement preprocessing pipeline
 
 [ ] Train baseline classifier
 
 [ ] Add anomaly detection module
 
-[ ] Build multimodal model
+[ ] Explore multimodal fusion models
 
 [ ] Write research‑style report

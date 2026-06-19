@@ -1,0 +1,38 @@
+# --- DATA (never commit raw or processed data) ---
+data/raw/
+data/processed/
+data/interim/
+data/external/
+
+# Guardian dataset (your specific path)
+data/raw/guardian/
+data/raw/guardian/ur5fail_train/
+
+# --- PYTHON CACHE ---
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# --- JUPYTER NOTEBOOKS ---
+.ipynb_checkpoints/
+
+# --- ENVIRONMENTS ---
+.env
+.venv/
+venv/
+env/
+
+# --- IDE / EDITOR FILES ---
+.vscode/
+.idea/
+
+# --- OS FILES ---
+.DS_Store
+Thumbs.db
+
+# --- LOGS / TEMP ---
+logs/
+*.log
+tmp/
+temp/
